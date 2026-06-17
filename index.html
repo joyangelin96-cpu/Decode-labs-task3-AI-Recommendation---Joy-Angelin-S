@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Smart Recommendation</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:repeating-linear-gradient(rgb(239, 239, 130));
+    padding-top:100px;
+}
+
+h1{
+    color:#4285F4;
+}
+
+input{
+    width:350px;
+    padding:12px;
+    border-radius:25px;
+    border:1px solid #ccc;
+    font-size:16px;
+     box-shadow:0px 0px 10px #6b6666;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:20px;
+    background:#4285F4;
+    color:white;
+    cursor:pointer;
+}
+
+#result{
+    margin-top:25px;
+    background:white;
+    width:500px;
+    padding:20px;
+    margin-left:auto;
+    margin-right:auto;
+    border-radius:10px;
+    box-shadow:0px 0px 10px #4d4949;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎬 AI Smart Recommendation Engine</h1>
+
+<input
+type="text"
+id="searchBox"
+placeholder="Search: Movies,Drama...">
+
+<button onclick="recommend()">
+Search
+</button>
+
+<div id="result">
+<h3>Recommendations will appear here</h3>
+</div>
+
+<script>
+
+const data = {
+
+action:[
+"KGF",
+"Leo",
+"Vikram"
+],
+
+comedy:[
+"OK OK",
+"Boss Engira Bhaskaran",
+"DD Returns"
+],
+
+romance:[
+"96",
+"Sita Ramam",
+"Love Today"
+],
+
+horror:[
+"Conjuring",
+"Aranmanai",
+"The Nun"
+],
+
+fantasy:[
+"Harry Potter",
+"Avatar",
+"Lord of the Rings"
+],
+
+cartoon:[
+"Tom and Jerry",
+"Doraemon",
+"Shinchan",
+"Ben 10"
+],
+
+anime:[
+"Naruto",
+"One Piece",
+"Demon Slayer",
+"Attack on Titan"
+]
+
+};
+
+function recommend(){
+
+let search = document
+.getElementById("searchBox")
+.value
+.trim()
+.toLowerCase();
+
+let output = "";
+
+if(data[search]){
+
+output = "<h2>🎯 Recommended Content</h2>";
+
+data[search].forEach(item => {
+output += "🎬 " + item + "<br>";
+});
+
+}
+else{
+
+output = `
+<h3>❌ No Recommendation Found</h3>
+
+Try:
+<br>action
+<br>comedy
+<br>romance
+<br>horror
+<br>fantasy
+<br>cartoon
+<br>anime
+`;
+
+}
+
+document.getElementById("result").innerHTML = output;
+
+}
+
+</script>
+
+</body>
+</html>
